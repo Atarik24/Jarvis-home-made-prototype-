@@ -1,5 +1,15 @@
 # JARVIS
 
+## Download dan instalasi Windows
+
+1. Buka [JARVIS Desktop v1.0.0](https://github.com/Atarik24/Jarvis-home-made-prototype-/releases/tag/v1.0.0) atau [unduh JARVIS-Setup.exe langsung](https://github.com/Atarik24/Jarvis-home-made-prototype-/releases/download/v1.0.0/JARVIS-Setup.exe).
+2. Jalankan `JARVIS-Setup.exe`, lalu klik **Pasang JARVIS**.
+3. Buka JARVIS dari Start Menu atau shortcut Desktop.
+4. Masukkan Groq API key milik sendiri. Buat kunci di [Groq Console](https://console.groq.com/keys).
+5. Pilih **JARVIS bawaan** untuk suara lokal tanpa kunci tambahan, atau **Fish Audio** jika punya API key sendiri. Klik **Masuk ke JARVIS**.
+
+Memerlukan Windows 64-bit dan Microsoft Edge WebView2 Runtime. Installer belum ditandatangani secara digital. Periksa asal file dan peringatan Windows sebelum menjalankannya. Kunci pada halaman awal tidak disimpan permanen.
+
 Dashboard asisten lokal untuk Windows dengan Groq, Fish Audio, Gmail read-only, dan Open-Meteo. Backend FastAPI berjalan di 127.0.0.1:8000. Dashboard React tersedia melalui server yang sama atau Vite pada port 5173 saat development.
 
 ## Persiapan
