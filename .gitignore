@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+data/
+*.tsbuildinfo
+.venv/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.sqlite*
+secrets/
+*.log
+coverage/
+
+.test-tmp/
