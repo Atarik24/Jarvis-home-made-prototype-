@@ -27,6 +27,22 @@ Dashboard lokal lama tersedia melalui tombol **Dashboard lokal**. Mode ini memak
 
 Untuk menjalankan hanya halaman percobaan di server, set `JARVIS_PLAYGROUND_ONLY=true`. Untuk domain publik, set `JARVIS_PUBLIC_ORIGIN=https://domain-anda.example` dan pasang reverse proxy HTTPS yang meneruskan Host asli. Pengaturan origin publik otomatis menonaktifkan API dashboard lokal dan WebSocket. Jalankan backend di belakang proxy dan jangan mengekspos port backend langsung. Terapkan pembatasan trafik dan kebijakan pengelolaan log di proxy sebelum membuka layanan ke internet. Pembatasan percobaan bawaan disimpan di memori satu proses.
 
+## Aplikasi desktop Windows
+
+### Memasang aplikasi
+
+Jalankan `JARVIS-Setup.exe` dari paket hasil build, lalu klik **Pasang JARVIS**. Pilihan portable tersedia sebagai `JARVIS-Portable.zip`. Ekstrak seluruh isi ZIP dan buka `JARVIS.exe`.
+
+Pada halaman awal, masukkan Groq API key milik sendiri. Pilih suara JARVIS bawaan untuk suara sistem lokal, atau Fish Audio dengan API key sendiri. Pilihan teks saja tersedia tanpa suara. Kunci pada halaman percobaan tidak disimpan permanen.
+
+Installer belum memiliki tanda tangan digital. Periksa penerbit dan asal file jika Windows menampilkan peringatan. Paket installer dan portable dihasilkan oleh proses build dan dapat dibagikan melalui GitHub Releases.
+
+### Membangun dari source
+
+Installer membuka JARVIS dalam jendela desktop dan menjalankan backend pada alamat loopback secara otomatis. Dibutuhkan Windows 10/11 dengan Microsoft Edge WebView2 Runtime. Pengguna installer tidak perlu memasang Python atau Node.js. API key pada halaman awal hanya berada dalam memori sesi. Data dashboard lokal tersimpan di `%LOCALAPPDATA%\JARVIS`.
+
+Untuk membangun ulang installer di Windows 64-bit, siapkan lingkungan proyek dengan `scripts/setup.ps1`, lalu jalankan `scripts/build-desktop.ps1`. Hasil berada di `release/`. Build memerlukan .NET Framework C# compiler bawaan Windows. Installer memasang aplikasi untuk pengguna saat ini dan menyediakan entri uninstall di Windows. Tutup JARVIS sebelum menghapus atau memasang ulang.
+
 ## Integrasi
 
 - Groq menangani chat, tool calling, dan transkripsi. Model default llama-3.3-70b-versatile dapat diganti di Settings. Test Groq memeriksa daftar model dan tidak membuat completion.

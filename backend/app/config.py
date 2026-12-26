@@ -1,9 +1,12 @@
 from pathlib import Path
 import os
+import sys
 from dotenv import load_dotenv
 
-ROOT = Path(__file__).resolve().parents[2]
-load_dotenv(ROOT / ".env", override=False)
+FROZEN = getattr(sys, 'frozen', False)
+ROOT = Path(sys._MEIPASS) if FROZEN else Path(__file__).resolve().parents[2]
+DATA_ROOT = (Path(os.environ.get('LOCALAPPDATA', Path.home() / 'AppData' / 'Local')) / 'JARVIS') if FROZEN else ROOT
+load_dotenv(DATA_ROOT / ".env", override=False)
 
 
 def setting(name: str, default: str = "") -> str:
@@ -11,8 +14,8 @@ def setting(name: str, default: str = "") -> str:
 
 
 def local_path(name: str, default: str) -> Path:
-    path = (ROOT / setting(name, default)).resolve()
-    if not path.is_relative_to(ROOT):
+    path = (DATA_ROOT / setting(name, default)).resolve()
+    if not path.is_relative_to(DATA_ROOT.resolve()):
         raise ValueError("Path must be inside the project")
     return path
 

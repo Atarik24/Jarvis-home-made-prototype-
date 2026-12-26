@@ -15,3 +15,5 @@ secrets/
 coverage/
 
 .test-tmp/
+build/
+release/

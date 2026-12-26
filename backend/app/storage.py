@@ -2,14 +2,14 @@ import json
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
-from .config import ROOT
+from .config import DATA_ROOT
 
-DB = ROOT / "data" / "jarvis.sqlite"
+DB = DATA_ROOT / "data" / "jarvis.sqlite"
 
 
 @contextmanager
 def connection():
-    DB.parent.mkdir(exist_ok=True)
+    DB.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(DB, timeout=3)
     con.row_factory = sqlite3.Row
     try:
